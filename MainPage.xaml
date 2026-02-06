@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:tb="https://notifyicon.com/"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocMauiApp.MainPage">
+    <Grid ColumnDefinitions="2*,1*"
+          RowDefinitions="Auto, 1*">
+        <Editor x:Name="editor"
+                Text="Hello from HybridWebView"
+                IsReadOnly="True"
+                MinimumHeightRequest="200" />
+        <VerticalStackLayout Grid.Column="1"
+                             Margin="20"
+                             Spacing="10">
+            <Button Text="Send message to JS"
+                    Clicked="OnSendMessageButtonClicked" />
+            <Button Text="Invoke synchronous JavaScript"
+                    Clicked="OnInvokeJSMethodButtonClicked" />
+            <Button Text="Invoke asynchronous JavaScript"
+                    Clicked="OnInvokeAsyncJSMethodButtonClicked" />
+        </VerticalStackLayout>
+        <HybridWebView x:Name="hybridWebView"
+                       Grid.Row="1"
+                       Grid.ColumnSpan="2"
+                       RawMessageReceived="hybridWebView_RawMessageReceived"
+                       />
+        <tb:TaskbarIcon
+        IconSource="appicon.ico"
+        x:Name="TrayIcon"
+        LeftClickCommand="{Binding ShowHideWindowCommand}"
+        NoLeftClickDelay="True"
+        >
+            <FlyoutBase.ContextFlyout>
+                <MenuFlyout>
+                    <MenuFlyoutItem Command="{Binding ShowHideWindowCommand}" Text="Show/Hide Window" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Command="{Binding ExitApplicationCommand}" Text="Exit" />
+                </MenuFlyout>
+            </FlyoutBase.ContextFlyout>
+        </tb:TaskbarIcon>
+    </Grid>
+
+</ContentPage>
